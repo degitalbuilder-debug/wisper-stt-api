@@ -17,10 +17,12 @@ COPY app.py .
 
 # Render sets PORT env var; default to 8000 locally
 ENV PORT=8000
+# tiny model fits in Render free tier (512 MB RAM limit)
+# switch to "small" if you upgrade to a paid instance
+ENV WHISPER_MODEL=tiny
 
 # pre-download the Whisper model so cold-starts are fast
-# (removes network dependency at request time)
-RUN python -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8')"
+RUN python -c "from faster_whisper import WhisperModel; WhisperModel('tiny', device='cpu', compute_type='int8')"
 
 EXPOSE $PORT
 
